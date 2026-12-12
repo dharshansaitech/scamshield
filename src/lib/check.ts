@@ -1,6 +1,5 @@
 import { runRules, type Finding } from "./rules";
-import { redact } from "./redact";
-import { ACTIONS, VERDICT, type Risk } from "./templates";
+import { ACTIONS, TEMPLATES, VERDICT, type Risk } from "./templates";
 
 export interface CheckResult {
   risk: Risk;
@@ -57,7 +56,12 @@ export function checkMessage(text: string, sender?: string): CheckResult {
   };
 }
 
-/** What the LLM is allowed to see: rule ids and redacted English explanations. Never the raw message. */
+/**
+ * What the LLM is allowed to see: risk level, rule codes and the FIXED template text with
+ * {placeholders} left unfilled. Nothing taken from the message (domains, phrases, numbers)
+ * is sent, so scammer text cannot steer the model.
+ */
 export function findingsForLlm(risk: Risk, findings: Finding[]) {
-  return { risk, findings: findings.map((f) => ({ rule: f.rule, reason: redact(f.en) })) };
+  const codes = [...new Set(findings.map((f) => f.code))];
+  return { risk, findings: codes.map((code) => ({ code, reason: TEMPLATES[code].en })) };
 }
