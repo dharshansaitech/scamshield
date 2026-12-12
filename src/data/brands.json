@@ -1,0 +1,33 @@
+{
+  "_source": "Transcribed from research/brands_reference.md (researched 2026-12-09 on each brand's own site). UNVERIFIED numbers left out on purpose.",
+  "brands": [
+    { "id": "sbi", "name": "SBI", "category": "bank", "keywords": ["\\bsbi\\b", "\\byono\\b", "state bank"], "domainTokens": ["sbi"], "domains": ["sbi.bank.in", "sbi.co.in"], "helplines": ["1800110009", "18004253800", "1800112211"] },
+    { "id": "hdfc", "name": "HDFC Bank", "category": "bank", "keywords": ["\\bhdfc\\b"], "domainTokens": ["hdfc"], "domains": ["hdfc.bank.in", "hdfcbank.com"], "helplines": ["18001600", "18002600", "912261606160"] },
+    { "id": "icici", "name": "ICICI Bank", "category": "bank", "keywords": ["\\bicici\\b", "imobile"], "domainTokens": ["icici"], "domains": ["icici.bank.in", "icicibank.com", "icicidirect.com", "money2india.com"], "helplines": ["18001080"] },
+    { "id": "axis", "name": "Axis Bank", "category": "bank", "keywords": ["axis bank"], "domainTokens": ["axis", "axisbank"], "domains": ["axis.bank.in", "axisbank.com", "axisbank.onelink.me"], "helplines": ["18004030", "18004080", "18008911", "18604195555", "18605005555", "18001035577", "7036165000"] },
+    { "id": "kotak", "name": "Kotak Mahindra Bank", "category": "bank", "keywords": ["\\bkotak\\b"], "domainTokens": ["kotak", "kotak811"], "domains": ["kotak.bank.in", "kotak811.bank.in", "kotak.com", "kotaksecurities.com", "kotaklife.com", "kotakmf.com"], "helplines": ["18004100", "18002090000", "912262042001"] },
+    { "id": "canara", "name": "Canara Bank", "category": "bank", "keywords": ["canara"], "domainTokens": ["canara", "canarabank"], "domains": ["canarabank.bank.in", "canarabank.com", "canarabank.in"], "helplines": ["18001030"] },
+    { "id": "indianbank", "name": "Indian Bank", "category": "bank", "keywords": ["indian bank"], "domainTokens": ["indianbank"], "domains": ["indianbank.bank.in", "indianbank.in"], "helplines": ["18001700", "912244442888"] },
+    { "id": "iob", "name": "Indian Overseas Bank", "category": "bank", "keywords": ["\\biob\\b", "indian overseas"], "domainTokens": ["iob"], "domains": ["iob.bank.in", "iob.in"], "helplines": ["18008904445", "18004254445"] },
+    { "id": "pnb", "name": "Punjab National Bank", "category": "bank", "keywords": ["\\bpnb\\b", "punjab national"], "domainTokens": ["pnb", "pnbindia"], "domains": ["pnb.bank.in", "pnbindia.in"], "helplines": ["18001800", "18002021", "18001802223", "18001802345", "18003303333", "18001808888", "911202490000"] },
+    { "id": "bob", "name": "Bank of Baroda", "category": "bank", "keywords": ["bank of baroda"], "domainTokens": ["bankofbaroda", "baroda"], "domains": ["bankofbaroda.bank.in", "bankofbaroda.com", "bankofbaroda.in"], "helplines": ["18005700", "18005000", "18001027788", "18001025627"] },
+    { "id": "union", "name": "Union Bank of India", "category": "bank", "keywords": ["union bank"], "domainTokens": ["unionbank", "unionbankofindia"], "domains": ["unionbankofindia.bank.in", "unionbankonline.bank.in", "unionbankportal.bank.in", "unionbankofindia.co.in"], "helplines": ["1800222244", "1800222243", "180020844", "18004251515", "08061817110"] },
+    { "id": "paytm", "name": "Paytm", "category": "payment", "keywords": ["\\bpaytm\\b"], "domainTokens": ["paytm"], "domains": ["paytm.com", "paytm.me", "paytmmoney.com", "paytminsurance.co.in", "paytmfoundation.org"], "helplines": ["01204580000"] },
+    { "id": "phonepe", "name": "PhonePe", "category": "payment", "keywords": ["phonepe", "phone pe"], "domainTokens": ["phonepe"], "domains": ["phonepe.com"], "helplines": ["08068727374", "02268727374", "08061123123", "02261123123", "08068727777", "02268727777"] },
+    { "id": "gpay", "name": "Google Pay", "category": "payment", "keywords": ["google pay", "\\bgpay\\b"], "domainTokens": ["gpay", "googlepay"], "domains": ["pay.google.com", "support.google.com"], "helplines": ["18004190157"] },
+    { "id": "bhim", "name": "BHIM / NPCI", "category": "payment", "keywords": ["\\bbhim\\b", "\\bnpci\\b"], "domainTokens": ["bhim", "npci", "bhimupi"], "domains": ["npci.org.in", "bhimupi.org.in"], "helplines": [] },
+    { "id": "tneb", "name": "TNEB / TNPDCL (Tamil Nadu electricity)", "category": "utility", "keywords": ["\\btneb\\b", "tangedco", "tnpdcl", "electricity", "\\bEB\\b", "மின்"], "domainTokens": ["tneb", "tangedco", "tnpdcl", "tnebltd"], "domains": ["tnebltd.org", "tnpdcl.org", "tnebltd.gov.in", "tnebnet.org", "tangedco.org"], "helplines": ["9498794987", "04428520131"] },
+    { "id": "indiapost", "name": "India Post", "category": "govt", "keywords": ["india post", "indiapost"], "domainTokens": ["indiapost", "epostoffice"], "domains": ["indiapost.gov.in", "epostoffice.gov.in", "postagestamps.gov.in"], "helplines": ["18002666868"] },
+    { "id": "incometax", "name": "Income Tax Department", "category": "govt", "keywords": ["income tax", "incometax", "\\bITR\\b"], "domainTokens": ["incometax", "incometaxindia"], "domains": ["incometax.gov.in", "incometaxindiaefiling.gov.in", "incometaxindia.gov.in", "tdscpc.gov.in"], "helplines": ["18001030025", "18004190025", "918046122000", "918061464700", "18001034215", "18003090131"] },
+    { "id": "epfo", "name": "EPFO", "category": "govt", "keywords": ["\\bepfo\\b", "\\bepf\\b"], "domainTokens": ["epfo", "epf", "epfindia"], "domains": ["epfo.gov.in", "epfindia.gov.in", "epfigms.gov.in"], "helplines": ["14470"] },
+    { "id": "cybercrime", "name": "National Cybercrime Portal", "category": "govt", "keywords": ["cybercrime\\.gov"], "domainTokens": ["cybercrime"], "domains": ["cybercrime.gov.in", "i4c.mha.gov.in", "sancharsaathi.gov.in"], "helplines": ["1930"] }
+  ],
+  "genericClaims": [
+    { "id": "bank", "name": "a bank", "category": "bank", "keywords": ["\\bbank\\b", "வங்கி", "netbanking"] },
+    { "id": "telecom", "name": "your mobile operator", "category": "telecom", "keywords": ["\\bsim\\b", "e-?kyc"] },
+    { "id": "govt", "name": "a government office", "category": "govt", "keywords": ["pm kisan", "\\baadhaar\\b", "customs", "\\bcbi\\b", "police", "cyber cell", "\\btrai\\b"] }
+  ],
+  "shorteners": ["bit.ly", "tinyurl.com", "t.co", "goo.gl", "cutt.ly", "rb.gy", "is.gd", "shorturl.at", "tiny.cc", "ow.ly", "swig.gy", "onelink.me", "s.id", "rebrand.ly"],
+  "chatLinks": ["wa.me", "t.me", "chat.whatsapp.com", "telegram.me"],
+  "baitTokens": ["kyc", "ekyc", "update", "verify", "secure", "login", "refund", "claim", "reward", "redeem", "gov", "bonus", "prize", "bank", "netbanking", "helpdesk", "support"]
+}
