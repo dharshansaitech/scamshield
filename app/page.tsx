@@ -37,7 +37,8 @@ const UI = {
     family: "Warn your family",
     copyFamily: "Copy message for family",
     copied: "Copied",
-    footer: "Checks run on fixed rules. Phone and account numbers are hidden before any AI summary. Nothing is stored.",
+    selectHint: "Text selected. Press Ctrl+C or long-press to copy",
+    footer: "Checks run on fixed rules. The optional AI summary never sees your message, only the rule results. Nothing is stored.",
   },
   ta: {
     title: "ScamShield",
@@ -61,7 +62,8 @@ const UI = {
     family: "குடும்பத்தினரை எச்சரிக்கவும்",
     copyFamily: "குடும்பத்திற்கான செய்தியை நகலெடு",
     copied: "நகலெடுக்கப்பட்டது",
-    footer: "சரிபார்ப்பு நிலையான விதிகளின்படி நடக்கிறது. AI சுருக்கத்திற்கு முன் தொலைபேசி, கணக்கு எண்கள் மறைக்கப்படும். எதுவும் சேமிக்கப்படாது.",
+    selectHint: "உரை தேர்ந்தெடுக்கப்பட்டது. நகலெடுக்க Ctrl+C அழுத்தவும் அல்லது நீண்ட நேரம் அழுத்தவும்",
+    footer: "சரிபார்ப்பு நிலையான விதிகளின்படி நடக்கிறது. விருப்ப AI சுருக்கம் உங்கள் செய்தியைப் பார்க்காது, விதி முடிவுகள் மட்டுமே அனுப்பப்படும். எதுவும் சேமிக்கப்படாது.",
   },
 };
 
@@ -73,18 +75,22 @@ const SAMPLES = [
   { label: "Tamil KYC", sender: "9000005566", text: "உங்கள் வங்கி கணக்கு இன்று முடக்கப்படும். KYC புதுப்பிக்க இந்த இணைப்பை கிளிக் செய்யவும்: http://kyc-bank-update.xyz" },
 ];
 
-async function copyText(text: string): Promise<boolean> {
+/** Copies with the Clipboard API. If that is blocked (old browser, no HTTPS), selects the text so the user can copy it by hand. */
+async function copyText(text: string, preId: string): Promise<"copied" | "selected"> {
   try {
+    if (!navigator.clipboard) throw new Error("no clipboard");
     await navigator.clipboard.writeText(text);
-    return true;
+    return "copied";
   } catch {
-    const ta = document.createElement("textarea");
-    ta.value = text;
-    document.body.appendChild(ta);
-    ta.select();
-    const ok = document.execCommand("copy");
-    ta.remove();
-    return ok;
+    const el = document.getElementById(preId);
+    const sel = window.getSelection();
+    if (el && sel) {
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      sel.removeAllRanges();
+      sel.addRange(range);
+    }
+    return "selected";
   }
 }
 
@@ -119,10 +125,9 @@ export default function Home() {
   }
 
   async function doCopy(key: string, value: string) {
-    if (await copyText(value)) {
-      setCopied(key);
-      setTimeout(() => setCopied(""), 2000);
-    }
+    const how = await copyText(value, `${key}-text`);
+    setCopied(how === "copied" ? key : `${key}:manual`);
+    setTimeout(() => setCopied(""), 4000);
   }
 
   return (
@@ -199,10 +204,10 @@ export default function Home() {
               <>
                 <h2>{t.whatNow}</h2>
                 <h3>{t.report}</h3>
-                <pre>{result.actions.chakshuDraft}</pre>
+                <pre id="draft-text">{result.actions.chakshuDraft}</pre>
                 <div className="row">
                   <button type="button" onClick={() => doCopy("draft", result.actions.chakshuDraft)}>
-                    {copied === "draft" ? t.copied : t.copyDraft}
+                    {copied === "draft" ? t.copied : copied === "draft:manual" ? t.selectHint : t.copyDraft}
                   </button>
                   <a href="https://sancharsaathi.gov.in/sfc/" target="_blank" rel="noopener noreferrer">{t.openChakshu}</a>
                 </div>
@@ -211,10 +216,10 @@ export default function Home() {
                 <p><strong>{result.actions.helpline[lang]}</strong></p>
 
                 <h3>{t.family}</h3>
-                <pre>{result.actions.familyText[lang]}</pre>
+                <pre id="family-text">{result.actions.familyText[lang]}</pre>
                 <div className="row">
                   <button type="button" onClick={() => doCopy("family", result.actions.familyText[lang])}>
-                    {copied === "family" ? t.copied : t.copyFamily}
+                    {copied === "family" ? t.copied : copied === "family:manual" ? t.selectHint : t.copyFamily}
                   </button>
                 </div>
               </>
