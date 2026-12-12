@@ -1,5 +1,7 @@
 # ScamShield
 
+Live: https://scamshield-tn.vercel.app
+
 ScamShield checks a suspicious SMS or WhatsApp message and tells you, in English or Tamil, why it looks like a scam. It is meant for people who get "KYC expiring" or "electricity will be cut tonight" messages and are not sure what to do.
 
 ## What it does
