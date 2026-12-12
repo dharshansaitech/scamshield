@@ -1,5 +1,6 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  turbopack: { root: import.meta.dirname },
   async headers() {
     return [
       {

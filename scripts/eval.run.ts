@@ -16,7 +16,7 @@ const rows: Row[] = readFileSync(path.join(root, "test_messages.jsonl"), "utf8")
 
 const results = rows.map((r) => {
   const res = checkMessage(r.text, r.sender);
-  const fired = [...new Set(res.findings.map((f) => f.rule))].sort();
+  const fired: string[] = [...new Set(res.findings.map((f) => f.rule as string))].sort();
   return { ...r, risk: res.risk, score: res.score, fired };
 });
 
