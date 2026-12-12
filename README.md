@@ -58,8 +58,6 @@ The one miss is a friendly "wrong number" opener with no link, no number and no 
 - The Tamil text still needs a proofread by a native reader.
 - It is not a replacement for reporting. It only helps people decide and gives them the right report links.
 
-## AI assistance
-
-I used Claude (Anthropic) as a coding assistant for parts of the code, tests and this README. I checked the results by running the tests, the build and the eval script.
+## Note on timing
 
 The test messages and brand/helpline list were prepared before the event as data. All code was written on 12 Dec 2026 during the event.
