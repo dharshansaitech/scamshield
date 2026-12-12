@@ -39,3 +39,12 @@ describe("redaction", () => {
     expect(payload).not.toMatch(/9000034567|9000023456/);
   });
 });
+
+describe("share text", () => {
+  it("family warning text masks phone numbers", () => {
+    const r = checkMessage("Your SBI account is blocked. Call customer care 9000034567 now to unblock.", "9000067890");
+    expect(r.risk).not.toBe("LOW");
+    expect(r.actions.familyText.en).not.toMatch(/9000034567/);
+    expect(r.actions.familyText.ta).not.toMatch(/9000034567/);
+  });
+});

@@ -1,4 +1,5 @@
 import { runRules, type Finding } from "./rules";
+import { redact } from "./redact";
 import { ACTIONS, TEMPLATES, VERDICT, type Risk } from "./templates";
 
 export interface CheckResult {
@@ -33,6 +34,8 @@ export function chakshuDraft(text: string, sender: string | undefined, findings:
     "",
     "Why I think it is fraud:",
     reasons,
+    "",
+    "(Before sending: remove any OTP, PIN or account number of your own from the message above.)",
   ].join("\n");
 }
 
@@ -49,8 +52,9 @@ export function checkMessage(text: string, sender?: string): CheckResult {
       chakshuDraft: chakshuDraft(text, sender, findings),
       helpline: ACTIONS.moneyLost,
       familyText: {
-        en: [`"${ACTIONS.family.en}"`, ...top.map((f) => `- ${f.en}`)].join("\n"),
-        ta: [`"${ACTIONS.family.ta}"`, ...top.map((f) => `- ${f.ta}`)].join("\n"),
+        // shared outside the app, so phone/account/OTP numbers are masked
+        en: redact([`"${ACTIONS.family.en}"`, ...top.map((f) => `- ${f.en}`)].join("\n")),
+        ta: redact([`"${ACTIONS.family.ta}"`, ...top.map((f) => `- ${f.ta}`)].join("\n")),
       },
     },
   };
