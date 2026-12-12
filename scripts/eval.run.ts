@@ -8,7 +8,7 @@ import { checkMessage } from "../src/lib/check";
 type Row = { id: string; label: "scam" | "genuine"; type: string; lang: string; sender?: string; text: string; expect: string[]; note?: string };
 
 it("eval", () => {
-const root = path.resolve(process.cwd(), "../../testing");
+const root = path.resolve(process.cwd(), "testing");
 const rows: Row[] = readFileSync(path.join(root, "test_messages.jsonl"), "utf8")
   .split(/\r?\n/)
   .filter((l) => l.trim())

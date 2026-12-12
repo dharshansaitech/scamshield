@@ -47,7 +47,7 @@ From `npm run eval` on 12 Dec 2026 (rules only, no AI), on 44 hand-written test 
 | MEDIUM or HIGH | 100.0% | 96.3% (26/27) | 97.7% | 0 of 17 |
 | HIGH only | 100.0% | 85.2% (23/27) | 90.9% | 0 of 17 |
 
-The one miss is a friendly "wrong number" opener with no link, no number and no ask, which these rules cannot catch. The set is small and was hand-written before the event, so treat these numbers as a sanity check, not real-world accuracy. Full table: `../../testing/eval_results.md`.
+The one miss is a friendly "wrong number" opener with no link, no number and no ask, which these rules cannot catch. The set is small and was hand-written before the event, so treat these numbers as a sanity check, not real-world accuracy. Full table: `testing/eval_results.md`.
 
 ## Limitations
 
