@@ -133,3 +133,12 @@ describe("R6 language", () => {
     expect(codes(ruleR6("Appa kitta sollaadheenga"))).toContain("R6_secret");
   });
 });
+
+describe("Tamil wording for generic claims", () => {
+  it("uses Tamil, not English, for a generic bank in the Tamil text", () => {
+    const f = ruleR1("9000005566", detectClaims("உங்கள் வங்கி KYC காலாவதியானது"));
+    expect(f[0].ta).toContain("ஒரு வங்கி");
+    expect(f[0].ta).not.toContain("a bank");
+    expect(f[0].en).toContain("a bank");
+  });
+});

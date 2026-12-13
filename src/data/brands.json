@@ -23,9 +23,9 @@
     { "id": "cybercrime", "name": "National Cybercrime Portal", "category": "govt", "keywords": ["cybercrime\\.gov"], "domainTokens": ["cybercrime"], "domains": ["cybercrime.gov.in", "i4c.mha.gov.in", "sancharsaathi.gov.in"], "helplines": ["1930"] }
   ],
   "genericClaims": [
-    { "id": "bank", "name": "a bank", "category": "bank", "keywords": ["\\bbank\\b", "வங்கி", "netbanking"] },
-    { "id": "telecom", "name": "your mobile operator", "category": "telecom", "keywords": ["\\bsim\\b", "e-?kyc"] },
-    { "id": "govt", "name": "a government office", "category": "govt", "keywords": ["pm kisan", "\\baadhaar\\b", "customs", "\\bcbi\\b", "police", "cyber cell", "\\btrai\\b"] }
+    { "id": "bank", "name": "a bank", "nameTa": "ஒரு வங்கி", "category": "bank", "keywords": ["\\bbank\\b", "வங்கி", "netbanking"] },
+    { "id": "telecom", "name": "your mobile operator", "nameTa": "உங்கள் மொபைல் நிறுவனம்", "category": "telecom", "keywords": ["\\bsim\\b", "e-?kyc"] },
+    { "id": "govt", "name": "a government office", "nameTa": "ஒரு அரசு அலுவலகம்", "category": "govt", "keywords": ["pm kisan", "\\baadhaar\\b", "customs", "\\bcbi\\b", "police", "cyber cell", "\\btrai\\b"] }
   ],
   "shorteners": ["bit.ly", "tinyurl.com", "t.co", "goo.gl", "cutt.ly", "rb.gy", "is.gd", "shorturl.at", "tiny.cc", "ow.ly", "swig.gy", "onelink.me", "s.id", "rebrand.ly"],
   "chatLinks": ["wa.me", "t.me", "chat.whatsapp.com", "telegram.me"],

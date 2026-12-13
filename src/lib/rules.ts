@@ -16,6 +16,7 @@ export interface Finding {
 export interface Claim {
   id: string;
   name: string;
+  nameTa?: string; // Tamil wording for generic claims ("a bank")
   category: string;
   specific: boolean; // a named brand (SBI) vs a generic claim ("your bank")
 }
@@ -38,7 +39,7 @@ function make(
   critical = false,
 ): Finding {
   const t = TEMPLATES[code];
-  return { rule, code, points, critical, evidence, en: fill(t.en, vars), ta: fill(t.ta, vars) };
+  return { rule, code, points, critical, evidence, en: fill(t.en, vars), ta: fill(t.ta, { ...vars, brand: vars.brandTa ?? vars.brand }) };
 }
 
 // ---------- helpers ----------
@@ -52,7 +53,7 @@ export function detectClaims(text: string): Claim[] {
   }
   for (const g of data.genericClaims) {
     if (g.keywords.some((k) => new RegExp(k, "i").test(text))) {
-      out.push({ id: g.id, name: g.name, category: g.category, specific: false });
+      out.push({ id: g.id, name: g.name, nameTa: (g as { nameTa?: string }).nameTa, category: g.category, specific: false });
     }
   }
   return out;
@@ -128,14 +129,16 @@ export function ruleR1(sender: string | undefined, claims: Claim[]): Finding[] {
   if (!sender) return [];
   const relevant = claims.filter((c) => CLAIM_CATEGORIES_NEEDING_HEADER.has(c.category));
   if (relevant.length === 0) return [];
-  const brand = (relevant.find((c) => c.specific) ?? relevant[0]).name;
+  const picked = relevant.find((c) => c.specific) ?? relevant[0];
+  const brand = picked.name;
+  const brandTa = picked.nameTa;
   const s = sender.trim();
   const compact = s.replace(/[\s-]/g, "");
   if (/^(\+?91)?[6-9]\d{9}$/.test(compact)) {
-    return [make("R1", "R1_mobile", 2, s, { brand, sender: s })];
+    return [make("R1", "R1_mobile", 2, s, { brand, brandTa, sender: s })];
   }
   if (/^[A-Z]{2}-[A-Z0-9]{3,9}$/i.test(s)) {
-    return [make("R1", "R1_header", 2, s, { brand, sender: s })];
+    return [make("R1", "R1_header", 2, s, { brand, brandTa, sender: s })];
   }
   return [];
 }
@@ -197,7 +200,9 @@ export function ruleR5(text: string, claims: Claim[], links: Link[]): Finding[] 
   let clean = text;
   for (const l of links) clean = clean.replace(l.raw, " ");
   const out: Finding[] = [];
-  const brand = (claims.find((c) => c.specific) ?? claims[0])?.name;
+  const pickedClaim = claims.find((c) => c.specific) ?? claims[0];
+  const brand = pickedClaim?.name;
+  const brandTa = pickedClaim?.nameTa;
   for (const m of clean.matchAll(MOBILE_RE)) {
     const num = digitsOnly(m[1]);
     if (OFFICIAL_NUMBERS.has(num)) continue;
@@ -205,7 +210,7 @@ export function ruleR5(text: string, claims: Claim[], links: Link[]): Finding[] 
     const around = clean.slice(Math.max(0, idx - 40), idx + m[0].length + 30);
     const contactWords = /call|contact|whatsapp|officer|number|அழைக்க|எண்/i.test(around);
     if (!brand && !contactWords) continue;
-    out.push(make("R5", "R5_number", 2, m[0].trim(), { number: m[0].trim(), brand: brand ?? "any company" }));
+    out.push(make("R5", "R5_number", 2, m[0].trim(), { number: m[0].trim(), brand: brand ?? "any company", brandTa: brandTa ?? (brand ? undefined : "எந்த நிறுவனம்") }));
   }
   return out;
 }
